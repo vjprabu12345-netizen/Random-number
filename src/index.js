@@ -1,17 +1,37 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React, { useState } from "react";
+import ReactDOM from "react-dom/client";
+import "./style.css";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+function RandomNumberGenerator() {
+  const [number, setNumber] = useState(null);
+
+  const MIN = 1;
+  const MAX = 100;
+
+  const handleGenerate = () => {
+    const randomNum = Math.floor(Math.random() * (MAX - MIN + 1)) + MIN;
+    setNumber(randomNum);
+  };
+
+  return (
+    <div className="rng-container">
+      <h1>Random Number Generator</h1>
+      <p className="range-label">Range: {MIN} - {MAX}</p>
+
+      <div className="number-display">
+        {number !== null ? number : "No number generated yet"}
+      </div>
+
+      <button className="generate-btn" onClick={handleGenerate}>
+        Generate Random Number
+      </button>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <App />
+    <RandomNumberGenerator />
   </React.StrictMode>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
